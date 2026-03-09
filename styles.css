@@ -1,0 +1,117 @@
+:root {
+    --navy: #1B263B;
+    --gold: #C5A021;
+    --white: #FFFFFF;
+    --grey: #415A77;
+    --playfair: 'Playfair Display', serif;
+    --montserrat: 'Montserrat', sans-serif;
+}
+
+body {
+    font-family: var(--montserrat);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-serif {
+    font-family: var(--playfair);
+}
+
+.nav-link {
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.practice-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.practice-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--gold);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.practice-icon {
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+}
+
+input, select, textarea {
+    border-radius: 0px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--navy);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold);
+}
+
+.whatsapp-btn {
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+    transition: all 0.3s;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1);
+}
+
+.line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+#modal-content {
+    border-top: 4px solid var(--gold);
+}
+
+/* Admin Dashboard Specifics */
+.admin-table-row:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+/* Touch friendly fixes */
+@media (max-width: 768px) {
+    button, a {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
